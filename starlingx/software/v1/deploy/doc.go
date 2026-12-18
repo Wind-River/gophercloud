@@ -5,7 +5,17 @@
 // REST API, specifically the deploy precheck endpoint used by platform
 // operators to validate a release deploy before executing it.
 //
-//	Precheck — POST v1/deploy/precheck
+//	Precheck         — POST   v1/deploy/precheck
+//	Start            — POST   v1/deploy/start
+//	Activate         — POST   v1/deploy/activate
+//	ActivateRollback — POST   v1/deploy/activate_rollback
+//	Complete         — POST   v1/deploy/complete
+//	Abort            — POST   v1/deploy/abort
+//	Delete           — DELETE v1/deploy
+//	List             — GET    v1/deploy
+//
+// Lifecycle calls return the raw response body (JSON "info"/"error"), which
+// the caller parses. Start treats HTTP 406 as a normal rejection response.
 //
 // The request format changed with componentization (product version > 26.03):
 //

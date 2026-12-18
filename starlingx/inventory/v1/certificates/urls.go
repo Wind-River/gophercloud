@@ -24,3 +24,7 @@ func listURL(c *gophercloud.ServiceClient) string {
 func createURL(c *gophercloud.ServiceClient) string {
 	return c.ServiceURL("certificate", "certificate_install")
 }
+
+func deleteURL(c *gophercloud.ServiceClient, id string) string {
+	return resourceURL(c, id)
+}

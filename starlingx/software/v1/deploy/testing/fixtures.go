@@ -75,3 +75,23 @@ func HandleDeployList(t *testing.T, response string) {
 		fmt.Fprint(w, response)
 	})
 }
+
+// OkBody is a sample successful lifecycle response.
+const OkBody = `{"info":"Deploy operation started","warning":"","error":""}`
+
+// HandleDeployAction installs a handler for a body-less deploy lifecycle call
+// at path using method, and returns what the handler captured.
+func HandleDeployAction(t *testing.T, method, path string, status int, response string) *capturedRequest {
+	captured := &capturedRequest{}
+	th.Mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
+		th.TestMethod(t, r, method)
+		th.TestHeader(t, r, "X-Auth-Token", client.TokenID)
+		captured.Method = r.Method
+		captured.RawQuery = r.URL.RawQuery
+		_ = json.NewDecoder(r.Body).Decode(&captured.Body)
+		w.Header().Add("Content-Type", "application/json")
+		w.WriteHeader(status)
+		fmt.Fprint(w, response)
+	})
+	return captured
+}
