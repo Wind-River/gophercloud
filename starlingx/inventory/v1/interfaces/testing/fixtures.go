@@ -461,24 +461,24 @@ const OVSAccessInterfaceSingleBody = `
 `
 
 var (
-	ovsAccessTrue            = true
-	ipv4ModeDisabled         = interfaces.AddressModeDisabled
-	ipv6ModeDisabled         = interfaces.AddressModeDisabled
-	ptpRoleNone              = interfaces.PTPRoleNone
-	vfCountZero              = 0
+	ovsAccessTrue              = true
+	ipv4ModeDisabled           = interfaces.AddressModeDisabled
+	ipv6ModeDisabled           = interfaces.AddressModeDisabled
+	ptpRoleNone                = interfaces.PTPRoleNone
+	vfCountZero                = 0
 	OVSAccessInterfaceExpected = interfaces.Interface{
-		ID:           "c1e2d3f4-a5b6-7890-abcd-ef1234567890",
-		Name:         "ovs0",
-		Type:         interfaces.IFTypeEthernet,
-		Class:        interfaces.IFClassPlatform,
-		MTU:          9000,
-		IPv4Mode:     &ipv4ModeDisabled,
-		IPv6Mode:     &ipv6ModeDisabled,
-		VFCount:      &vfCountZero,
-		Uses:         []string{"sriov0"},
-		Users:        []string{},
-		PTPRole:      &ptpRoleNone,
-		OVSAccess:    &ovsAccessTrue,
+		ID:        "c1e2d3f4-a5b6-7890-abcd-ef1234567890",
+		Name:      "ovs0",
+		Type:      interfaces.IFTypeEthernet,
+		Class:     interfaces.IFClassPlatform,
+		MTU:       9000,
+		IPv4Mode:  &ipv4ModeDisabled,
+		IPv6Mode:  &ipv6ModeDisabled,
+		VFCount:   &vfCountZero,
+		Uses:      []string{"sriov0"},
+		Users:     []string{},
+		PTPRole:   &ptpRoleNone,
+		OVSAccess: &ovsAccessTrue,
 	}
 )
 
@@ -570,10 +570,10 @@ const VFChannelsInterfaceSingleBody = `
 `
 
 var (
-	channelsValue          = 8
-	vfChannelsValue        = 4
-	vfCountFour            = 4
-	vfDriverNetdevice      = "netdevice"
+	channelsValue             = 8
+	vfChannelsValue           = 4
+	vfCountFour               = 4
+	vfDriverNetdevice         = "netdevice"
 	ChannelsInterfaceExpected = interfaces.Interface{
 		ID:         "d1e2f3a4-b5c6-7890-abcd-ef1234567890",
 		Name:       "pxeboot0",

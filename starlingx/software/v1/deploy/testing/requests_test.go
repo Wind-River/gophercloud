@@ -144,3 +144,87 @@ func TestDeployListEmpty(t *testing.T) {
 		t.Fatalf("expected 0 deploys, got %d", len(deploys))
 	}
 }
+
+func TestStart(t *testing.T) {
+	th.SetupHTTP()
+	defer th.TeardownHTTP()
+
+	captured := HandleDeployAction(t, "POST", "/v1/deploy/start", 200, OkBody)
+
+	body, err := deploy.Start(client.ServiceClient(), deploy.StartOpts{
+		Releases: []string{"starlingx-27.03.0"},
+		Force:    "true",
+	})
+	th.AssertNoErr(t, err)
+	th.AssertEquals(t, OkBody, body)
+	th.AssertEquals(t, "true", captured.Body["force"])
+	releases, _ := captured.Body["releases"].([]interface{})
+	if len(releases) != 1 || releases[0] != "starlingx-27.03.0" {
+		t.Errorf("releases = %v, want [starlingx-27.03.0]", captured.Body["releases"])
+	}
+}
+
+func TestStartRejected406(t *testing.T) {
+	th.SetupHTTP()
+	defer th.TeardownHTTP()
+
+	HandleDeployAction(t, "POST", "/v1/deploy/start", 406, FailBody)
+
+	body, err := deploy.Start(client.ServiceClient(), deploy.StartOpts{
+		Releases: []string{"starlingx-27.03.0"},
+	})
+	th.AssertNoErr(t, err)
+	th.AssertEquals(t, FailBody, body)
+}
+
+func TestStartError500(t *testing.T) {
+	th.SetupHTTP()
+	defer th.TeardownHTTP()
+
+	HandleDeployAction(t, "POST", "/v1/deploy/start", 500, `{"error":"boom"}`)
+
+	_, err := deploy.Start(client.ServiceClient(), deploy.StartOpts{Releases: []string{"r"}})
+	if err == nil {
+		t.Fatal("expected error for 500 response, got nil")
+	}
+}
+
+func TestLifecycleActions(t *testing.T) {
+	cases := []struct {
+		name   string
+		method string
+		path   string
+		call   func() (string, error)
+	}{
+		{"Activate", "POST", "/v1/deploy/activate", func() (string, error) { return deploy.Activate(client.ServiceClient()) }},
+		{"ActivateRollback", "POST", "/v1/deploy/activate_rollback", func() (string, error) { return deploy.ActivateRollback(client.ServiceClient()) }},
+		{"Complete", "POST", "/v1/deploy/complete", func() (string, error) { return deploy.Complete(client.ServiceClient()) }},
+		{"Abort", "POST", "/v1/deploy/abort", func() (string, error) { return deploy.Abort(client.ServiceClient()) }},
+		{"Delete", "DELETE", "/v1/deploy", func() (string, error) { return deploy.Delete(client.ServiceClient()) }},
+	}
+	for _, tc := range cases {
+		tc := tc
+		t.Run(tc.name, func(t *testing.T) {
+			th.SetupHTTP()
+			defer th.TeardownHTTP()
+
+			captured := HandleDeployAction(t, tc.method, tc.path, 200, OkBody)
+
+			body, err := tc.call()
+			th.AssertNoErr(t, err)
+			th.AssertEquals(t, OkBody, body)
+			th.AssertEquals(t, tc.method, captured.Method)
+		})
+	}
+}
+
+func TestLifecycleActionError(t *testing.T) {
+	th.SetupHTTP()
+	defer th.TeardownHTTP()
+
+	HandleDeployAction(t, "POST", "/v1/deploy/complete", 500, `{"error":"boom"}`)
+
+	if _, err := deploy.Complete(client.ServiceClient()); err == nil {
+		t.Fatal("expected error for 500 response, got nil")
+	}
+}

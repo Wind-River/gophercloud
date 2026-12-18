@@ -36,11 +36,15 @@ type HostOpts struct {
 }
 
 const (
-	ActionLock      = "lock"
-	ActionUnlock    = "unlock"
-	ActionPowerOn   = "power-on"
-	ActionPowerOff  = "power-off"
-	ActionReinstall = "reinstall"
+	ActionLock       = "lock"
+	ActionUnlock     = "unlock"
+	ActionPowerOn    = "power-on"
+	ActionPowerOff   = "power-off"
+	ActionReinstall  = "reinstall"
+	ActionForceLock  = "force-lock"
+	ActionSwact      = "swact"
+	ActionForceSwact = "force-swact"
+	ActionReboot     = "reboot"
 )
 
 // ListOptsBuilder allows extensions to add additional parameters to the
