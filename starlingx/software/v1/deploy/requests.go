@@ -107,3 +107,58 @@ func List(c *gophercloud.ServiceClient) ([]Deploy, error) {
 	}
 	return result, nil
 }
+
+// StartOpts is the JSON body for the deploy start request:
+// POST v1/deploy/start with {"releases": [...], "force": "true"?}.
+//
+// Force is a STRING ("true") rather than a bool to match the USM API, and is
+// omitted when empty.
+type StartOpts struct {
+	Releases []string `json:"releases"`
+	Force    string   `json:"force,omitempty"`
+}
+
+// Start begins a deploy (POST v1/deploy/start). It returns the raw response
+// body, which the caller parses. A 406 response is NOT a transport error: USM
+// uses it to report a rejected start and its body carries the reason.
+func Start(c *gophercloud.ServiceClient, opts StartOpts) (string, error) {
+	return readBody(c, "POST", startURL(c), &gophercloud.RequestOpts{
+		JSONBody: opts,
+		OkCodes:  []int{200, 406},
+	})
+}
+
+// action issues a body-less deploy lifecycle request and returns the raw
+// response body.
+func action(c *gophercloud.ServiceClient, method, reqURL string) (string, error) {
+	return readBody(c, method, reqURL, &gophercloud.RequestOpts{
+		RawBody: strings.NewReader(""),
+		OkCodes: []int{200},
+	})
+}
+
+// Activate activates the deploy (POST v1/deploy/activate).
+func Activate(c *gophercloud.ServiceClient) (string, error) {
+	return action(c, "POST", activateURL(c))
+}
+
+// ActivateRollback rolls back the deploy activation
+// (POST v1/deploy/activate_rollback).
+func ActivateRollback(c *gophercloud.ServiceClient) (string, error) {
+	return action(c, "POST", activateRollbackURL(c))
+}
+
+// Complete completes the deploy (POST v1/deploy/complete).
+func Complete(c *gophercloud.ServiceClient) (string, error) {
+	return action(c, "POST", completeURL(c))
+}
+
+// Abort aborts the deploy (POST v1/deploy/abort).
+func Abort(c *gophercloud.ServiceClient) (string, error) {
+	return action(c, "POST", abortURL(c))
+}
+
+// Delete deletes the deploy (DELETE v1/deploy).
+func Delete(c *gophercloud.ServiceClient) (string, error) {
+	return action(c, "DELETE", deleteURL(c))
+}

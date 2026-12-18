@@ -459,3 +459,16 @@ func HandleHostCreationSuccessfully(t *testing.T, response string) {
 		fmt.Fprintf(w, response)
 	})
 }
+
+// HandleHostActionSuccessfully installs a PATCH handler that expects a single
+// "action" replace operation with the given value.
+func HandleHostActionSuccessfully(t *testing.T, action string) {
+	th.Mux.HandleFunc("/ihosts/f757b5c7-89ab-4d93-bfd7-a97780ec2c1e", func(w http.ResponseWriter, r *http.Request) {
+		th.TestMethod(t, r, "PATCH")
+		th.TestHeader(t, r, "X-Auth-Token", client.TokenID)
+		th.TestHeader(t, r, "Accept", "application/json")
+		th.TestHeader(t, r, "Content-Type", "application/json")
+		th.TestJSONRequest(t, r, `[ { "op": "replace", "path": "/action", "value": "`+action+`" } ]`)
+		fmt.Fprintf(w, SingleHostBody)
+	})
+}

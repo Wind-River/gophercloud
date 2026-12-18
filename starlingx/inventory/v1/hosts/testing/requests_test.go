@@ -131,3 +131,21 @@ func TestDeleteHost(t *testing.T) {
 	res := hosts.Delete(client.ServiceClient(), "f757b5c7-89ab-4d93-bfd7-a97780ec2c1e")
 	th.AssertNoErr(t, res.Err)
 }
+
+func TestHostActions(t *testing.T) {
+	for _, action := range []string{
+		hosts.ActionLock, hosts.ActionForceLock, hosts.ActionUnlock,
+		hosts.ActionSwact, hosts.ActionForceSwact, hosts.ActionReboot,
+	} {
+		action := action
+		t.Run(action, func(t *testing.T) {
+			th.SetupHTTP()
+			defer th.TeardownHTTP()
+			HandleHostActionSuccessfully(t, action)
+			actual, err := hosts.Update(client.ServiceClient(), "f757b5c7-89ab-4d93-bfd7-a97780ec2c1e",
+				hosts.HostOpts{Action: &action}).Extract()
+			th.AssertNoErr(t, err)
+			th.CheckDeepEquals(t, HostDerp, *actual)
+		})
+	}
+}

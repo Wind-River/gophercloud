@@ -179,8 +179,8 @@ func HandleVolumeGroupUpdateSuccessfully(t *testing.T) {
 }
 
 var (
-	LVMFunctionCSI            = "lvm-csi"
-	VolumeGroupUpdatedBody    = `
+	LVMFunctionCSI         = "lvm-csi"
+	VolumeGroupUpdatedBody = `
 {
 	"lvm_vg_access": "wz--n-",
 	"lvm_vg_size": 36503027712,

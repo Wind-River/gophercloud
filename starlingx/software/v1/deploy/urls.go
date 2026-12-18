@@ -12,3 +12,27 @@ func precheckURL(c *gophercloud.ServiceClient) string {
 func listURL(c *gophercloud.ServiceClient) string {
 	return c.ServiceURL("v1", "deploy")
 }
+
+func startURL(c *gophercloud.ServiceClient) string {
+	return c.ServiceURL("v1", "deploy", "start")
+}
+
+func activateURL(c *gophercloud.ServiceClient) string {
+	return c.ServiceURL("v1", "deploy", "activate")
+}
+
+func activateRollbackURL(c *gophercloud.ServiceClient) string {
+	return c.ServiceURL("v1", "deploy", "activate_rollback")
+}
+
+func completeURL(c *gophercloud.ServiceClient) string {
+	return c.ServiceURL("v1", "deploy", "complete")
+}
+
+func abortURL(c *gophercloud.ServiceClient) string {
+	return c.ServiceURL("v1", "deploy", "abort")
+}
+
+func deleteURL(c *gophercloud.ServiceClient) string {
+	return c.ServiceURL("v1", "deploy")
+}
