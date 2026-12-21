@@ -17,7 +17,7 @@ const (
 // Defines system defined host names.  These hosts are named by the system and
 // they cannot be renamed by the operator.
 const (
-	Controller0 = "controller-0"
+	Controller0          = "controller-0"
 	ControllerSMPairMate = "controller-1"
 )
 

@@ -126,6 +126,15 @@ func Create(c *gophercloud.ServiceClient, opts CertificateOpts) (r CreateResult)
 	return r
 }
 
+// Delete uninstalls a certificate based on its unique ID. The server only
+// supports uninstalling certificates of type ssl_ca.
+func Delete(c *gophercloud.ServiceClient, id string) (r DeleteResult) {
+	_, r.Err = c.Delete(deleteURL(c, id), &gophercloud.RequestOpts{
+		OkCodes: []int{200, 202, 204},
+	})
+	return r
+}
+
 // ListCertificates is a convenience function to list and extract the entire
 // list of system certificates
 func ListCertificates(c *gophercloud.ServiceClient) ([]Certificate, error) {

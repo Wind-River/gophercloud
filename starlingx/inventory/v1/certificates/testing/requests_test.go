@@ -84,3 +84,11 @@ func TestCreateCertificate(t *testing.T) {
 		th.CheckDeepEquals(t, CertificateHerp, *actualCert)
 	}
 }
+
+func TestDeleteCertificate(t *testing.T) {
+	th.SetupHTTP()
+	defer th.TeardownHTTP()
+	HandleCertificateDeletionSuccessfully(t)
+	res := certificates.Delete(client.ServiceClient(), "f757b5c7-89ab-4d93-bfd7-a97780ec2c1e")
+	th.AssertNoErr(t, res.Err)
+}

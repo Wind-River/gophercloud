@@ -127,3 +127,11 @@ foobar
 		fmt.Fprintf(w, response)
 	})
 }
+
+func HandleCertificateDeletionSuccessfully(t *testing.T) {
+	th.Mux.HandleFunc("/certificate/f757b5c7-89ab-4d93-bfd7-a97780ec2c1e", func(w http.ResponseWriter, r *http.Request) {
+		th.TestMethod(t, r, "DELETE")
+		th.TestHeader(t, r, "X-Auth-Token", client.TokenID)
+		w.WriteHeader(http.StatusOK)
+	})
+}

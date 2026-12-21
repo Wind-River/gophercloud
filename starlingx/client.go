@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright(c) 2019 Wind River Systems, Inc. */
+/* Copyright(c) 2019, 2026 Wind River Systems, Inc. */
 
 package starlingx
 
@@ -27,7 +27,29 @@ func initClientOpts(client *gophercloud.ProviderClient, eo gophercloud.EndpointO
 }
 
 // NewInventoryV1 creates a ServiceClient that may be used with the v1 inventory
-// package.
+// package. The Keystone service type "platform" is a default, used only when
+// eo.Type is not set.
 func NewInventoryV1(client *gophercloud.ProviderClient, eo gophercloud.EndpointOpts) (*gophercloud.ServiceClient, error) {
-	return initClientOpts(client, eo, "inventory")
+	return initClientOpts(client, eo, "platform")
+}
+
+// NewSoftwareV1 creates a ServiceClient that may be used with the v1 software
+// (USM) packages. The Keystone service type "usm" is a default, used only when eo.Type
+// is not set.
+func NewSoftwareV1(client *gophercloud.ProviderClient, eo gophercloud.EndpointOpts) (*gophercloud.ServiceClient, error) {
+	return initClientOpts(client, eo, "usm")
+}
+
+// NewNFVV1 creates a ServiceClient that may be used with the v1 nfv (VIM)
+// packages. The Keystone service type "nfv" is a default, used only when eo.Type
+// is not set.
+func NewNFVV1(client *gophercloud.ProviderClient, eo gophercloud.EndpointOpts) (*gophercloud.ServiceClient, error) {
+	return initClientOpts(client, eo, "nfv")
+}
+
+// NewFaultManagementV1 creates a ServiceClient that may be used with the v1
+// fm (fault management) packages. The Keystone service type "faultmanagement" is a
+// default, used only when eo.Type is not set.
+func NewFaultManagementV1(client *gophercloud.ProviderClient, eo gophercloud.EndpointOpts) (*gophercloud.ServiceClient, error) {
+	return initClientOpts(client, eo, "faultmanagement")
 }
